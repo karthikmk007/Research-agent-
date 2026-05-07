@@ -1,0 +1,9 @@
+# Python-generated files
+.env
+.venv/
+__pycache__/
+*.pyc
+.python-version
+
+# Virtual environments
+.venv
