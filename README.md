@@ -1,23 +1,48 @@
 # Research Agent
 
-A LangGraph-powered AI research agent that uses Tavily search 
-to answer questions with real-time web data.
+A Python project scaffold intended for a web-enabled research agent using LangGraph, Groq, and Tavily.
 
-## Stack
-- LangGraph
-- LangChain
-- Groq (llama-3.1-8b-instant)
-- Tavily Search API
-- Python 3.13 / UV
+## Current status
 
-## How It Works
-ReAct loop — the agent decides whether to search the web 
-or answer directly, then synthesizes results into a final response.
+The dependency configuration is present, but `main.py` currently prints a placeholder message. The LangGraph workflow, search tool, synthesis step, citations, tests, and evaluation are **not implemented yet**.
 
-## Setup
-```bash
-uv venv && source .venv/bin/activate
-uv add langgraph langchain langchain-groq langchain-tavily python-dotenv
+## Planned architecture
+
+```text
+User question
+     ↓
+LangGraph controller
+     ├── decide whether search is needed
+     ├── call Tavily
+     ├── evaluate retrieved evidence
+     └── synthesize a cited answer
 ```
 
-Add your API keys to `.env`:
+## Setup
+
+Requires Python 3.13 and [uv](https://docs.astral.sh/uv/).
+
+```bash
+git clone https://github.com/karthikmk007/Research-agent-.git
+cd Research-agent-
+uv sync
+uv run python main.py
+```
+
+When implementation begins, store credentials in a local `.env` file and keep it out of version control.
+
+```env
+GROQ_API_KEY=replace_me
+TAVILY_API_KEY=replace_me
+```
+
+## Definition of done
+
+- a real LangGraph state and routing loop;
+- Tavily search with source metadata;
+- answers with verifiable citations;
+- error handling and timeouts;
+- tests with mocked network calls;
+- an evaluation set covering factuality and citation quality.
+
+Do not describe this repository as a functioning research agent until those pieces exist.
