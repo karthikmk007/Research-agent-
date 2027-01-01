@@ -1,48 +1,50 @@
-# Research Agent
+# Web Research Agent
 
-A Python project scaffold intended for a web-enabled research agent using LangGraph, Groq, and Tavily.
+A Python prototype that uses a tool-calling LLM to decide when to search the web, retrieve evidence and generate a response. Built with LangGraph, Groq and Tavily.
 
-## Current status
+**Status:** Implemented graph and interactive CLI in `agent.py`; live provider calls and factual accuracy have not been independently validated.
 
-The dependency configuration is present, but `main.py` currently prints a placeholder message. The LangGraph workflow, search tool, synthesis step, citations, tests, and evaluation are **not implemented yet**.
+## Architecture
 
-## Planned architecture
-
-```text
-User question
-     ↓
-LangGraph controller
-     ├── decide whether search is needed
-     ├── call Tavily
-     ├── evaluate retrieved evidence
-     └── synthesize a cited answer
+```mermaid
+flowchart TD
+    A[User question] --> B[Groq LLM]
+    B --> C{Tool call?}
+    C -->|Yes| D[Tavily web search]
+    D --> B
+    C -->|No| E[Final response]
 ```
 
-## Setup
+The LangGraph state stores conversation messages. A conditional edge routes model tool calls to a ToolNode, then returns results to the model. The search tool requests up to three results per call.
 
-Requires Python 3.13 and [uv](https://docs.astral.sh/uv/).
+## Quick start
+
+Requires Python 3.13+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/karthikmk007/Research-agent-.git
 cd Research-agent-
 uv sync
-uv run python main.py
+cp .env.example .env
 ```
 
-When implementation begins, store credentials in a local `.env` file and keep it out of version control.
+Set your own provider credentials in `.env` (never commit them), then run:
 
-```env
-GROQ_API_KEY=replace_me
-TAVILY_API_KEY=replace_me
+```bash
+uv run python agent.py
 ```
 
-## Definition of done
+Example input: `What are the tradeoffs between keyword retrieval and vector retrieval?`
 
-- a real LangGraph state and routing loop;
-- Tavily search with source metadata;
-- answers with verifiable citations;
-- error handling and timeouts;
-- tests with mocked network calls;
-- an evaluation set covering factuality and citation quality.
+The configured model is `llama-3.1-8b-instant`. Provider access and model availability may vary. `main.py` is a placeholder, not the agent entry point.
 
-Do not describe this repository as a functioning research agent until those pieces exist.
+## What this demonstrates
+
+- Graph-based orchestration and conditional routing
+- LLM tool binding and web retrieval
+- Stateful message handling
+- Reproducible dependency management using uv
+
+## Engineering limitations
+
+The agent does not yet guarantee citations, validate retrieved claims, implement explicit timeouts or maintain an evaluation suite. Before production use, add citation validation, bounded execution, robust error handling and tests with mocked provider calls.
